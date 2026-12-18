@@ -47,7 +47,7 @@
       "other": "लगभग {n} मिनट बाकी हैं।"
     },
     "Accept new Quests": "नए Quest स्वीकार करें",
-    "Accepts new Quests for you, one at a time.": "नए Quest आपके लिए एक-एक करके स्वीकार करता है।",
+    "Accepts new Quests for you whenever there's room.": "जगह खाली होते ही नए Quest आपके लिए स्वीकार करता है।",
     "Account": "अकाउंट",
     "Account switcher": "अकाउंट स्विचर",
     "Accounts": "अकाउंट",
@@ -309,6 +309,7 @@
       "one": "Discord खुलने के बाद से {n} Quest पूरा हुआ।",
       "other": "Discord खुलने के बाद से {n} Quest पूरे हुए।"
     },
+    "Completing Quests": "Quest पूरे किए जा रहे हैं",
     "Completing a Quest": "Quest पूरा किया जा रहा है",
     "Completing badges": "बैज पूरे करना",
     "Compress big files": "बड़ी फ़ाइलें छोटी करें",
@@ -693,6 +694,7 @@
     "How fast hours add up": "घंटे कितनी तेज़ी से जुड़ते हैं",
     "How it works": "यह कैसे काम करता है",
     "How loud everyone sounds each time you join a voice channel.": "हर बार वॉइस चैनल से जुड़ने पर आपको सभी कितनी तेज़ सुनाई देंगे।",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "एक साथ कितने Quest स्वीकार और पूरे किए जाएँ। वीडियो Quest फिर भी फ़ोन की तरह एक-एक करके ही चलते हैं।",
     "How many hours?": "कितने घंटे?",
     "How you ask": "अनुवाद कैसे माँगें",
     "Hungarian": "हंगेरियाई",
@@ -1181,6 +1183,7 @@
     "Puts every hidden feature back in its group.": "हर छिपी हुई सुविधा को उसके समूह में वापस रखता है।",
     "Quest Completer": "Quest कंप्लीटर",
     "Quests": "Quest",
+    "Quests at once": "एक साथ Quest",
     "Quests banner": "Quest बैनर",
     "Quests button": "Quest बटन",
     "Quests to complete": "पूरे किए जाने वाले Quest",
@@ -1973,7 +1976,12 @@
       "one": "{n} DM",
       "other": "{n} DM"
     },
+    "{n} Quest": "{n} Quest",
     "{n} Quest done": "{n} Quest पूरा हुआ",
+    "{n} Quests": {
+      "one": "{n} Quest",
+      "other": "{n} Quest"
+    },
     "{n} Quests done": {
       "one": "{n} Quest पूरा हुआ",
       "other": "{n} Quest पूरे हुए"

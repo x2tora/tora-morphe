@@ -48,7 +48,7 @@
       "other": "Još otprilike {n} minuta."
     },
     "Accept new Quests": "Prihvaćaj nove Questove",
-    "Accepts new Quests for you, one at a time.": "Prihvaća nove Questove umjesto vas, jedan po jedan.",
+    "Accepts new Quests for you whenever there's room.": "Prihvaća nove Questove umjesto vas kad god ima mjesta.",
     "Account": "Račun",
     "Account switcher": "Prebacivanje računa",
     "Accounts": "Računi",
@@ -313,6 +313,7 @@
       "few": "Dovršena su {n} Questa od otvaranja Discorda.",
       "other": "Dovršeno je {n} Questova od otvaranja Discorda."
     },
+    "Completing Quests": "Dovršavanje Questova",
     "Completing a Quest": "Dovršavanje Questa",
     "Completing badges": "Dovršavanje znački",
     "Compress big files": "Smanji velike datoteke",
@@ -700,6 +701,7 @@
     "How fast hours add up": "Koliko brzo se skupljaju sati",
     "How it works": "Kako radi",
     "How loud everyone sounds each time you join a voice channel.": "Koliko glasno čuješ sve svaki put kad se pridružiš glasovnom kanalu.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Koliko se Questova prihvaća i dovršava istodobno. Video Questovi i dalje idu jedan po jedan, kao na mobitelu.",
     "How many hours?": "Koliko sati?",
     "How you ask": "Kako tražite prijevod",
     "Hungarian": "mađarski",
@@ -1189,6 +1191,7 @@
     "Puts every hidden feature back in its group.": "Vraća svaku skrivenu značajku u njezinu grupu.",
     "Quest Completer": "Automatski Questovi",
     "Quests": "Questovi",
+    "Quests at once": "Questova odjednom",
     "Quests banner": "Natpis za Questove",
     "Quests button": "Gumb questova",
     "Quests to complete": "Questovi za dovršavanje",
@@ -1991,7 +1994,13 @@
       "few": "{n} izravne poruke",
       "other": "{n} izravnih poruka"
     },
+    "{n} Quest": "{n} Quest",
     "{n} Quest done": "{n} Quest dovršen",
+    "{n} Quests": {
+      "few": "{n} Questa",
+      "one": "{n} Quest",
+      "other": "{n} Questova"
+    },
     "{n} Quests done": {
       "one": "{n} Quest dovršen",
       "few": "{n} Questa dovršena",

@@ -36,7 +36,7 @@
     "other": "Zbývá asi {n} minut."
   },
   "Accept new Quests": "Přijímat nové Questy",
-  "Accepts new Quests for you, one at a time.": "Přijímá za vás nové Questy, jeden po druhém.",
+  "Accepts new Quests for you whenever there's room.": "Přijímá za vás nové Questy, kdykoli je volné místo.",
   "Account": "Účet",
   "Account switcher": "Přepínač účtů",
   "Accounts": "Účty",
@@ -240,6 +240,7 @@
     "one": "Od otevření Discordu splněn {n} Quest.",
     "other": "Od otevření Discordu splněno {n} Questů."
   },
+  "Completing Quests": "Plnění Questů",
   "Completing a Quest": "Plnění Questu",
   "Completing badges": "Plnění odznaků",
   "Compress big files": "Zmenšit velké soubory",
@@ -558,6 +559,7 @@
   "How fast hours add up": "Jak rychle přibývají hodiny",
   "How it works": "Jak to funguje",
   "How loud everyone sounds each time you join a voice channel.": "Jak hlasitě uslyšíš ostatní při každém připojení do hlasového kanálu.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Kolik Questů se přijímá a plní současně. Video Questy se i tak plní jeden po druhém, jako na telefonu.",
   "How many hours?": "Kolik hodin?",
   "How you ask": "Jak požádat o překlad",
   "HypeSquad": "HypeSquad",
@@ -931,6 +933,7 @@
   "Puts every hidden feature back in its group.": "Vrátí každou skrytou funkci do její skupiny.",
   "Quest Completer": "Automatické plnění Questů",
   "Quests": "Questy",
+  "Quests at once": "Questů najednou",
   "Quests banner": "Banner Questů",
   "Quests button": "Tlačítko questů",
   "Quests to complete": "Questy ke splnění",
@@ -1603,7 +1606,13 @@
     "one": "{n} soukromá zpráva",
     "other": "{n} soukromých zpráv"
   },
+  "{n} Quest": "{n} Quest",
   "{n} Quest done": "{n} splněný Quest",
+  "{n} Quests": {
+    "few": "{n} Questy",
+    "one": "{n} Quest",
+    "other": "{n} Questů"
+  },
   "{n} Quests done": {
     "few": "{n} splněné Questy",
     "one": "{n} splněný Quest",

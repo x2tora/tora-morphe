@@ -47,7 +47,7 @@
       "other": "Yaklaşık {n} dakika kaldı."
     },
     "Accept new Quests": "Yeni Görevleri kabul et",
-    "Accepts new Quests for you, one at a time.": "Yeni Görevleri senin yerine tek tek kabul eder.",
+    "Accepts new Quests for you whenever there's room.": "Yer açıldıkça yeni Görevleri senin yerine kabul eder.",
     "Account": "Hesap",
     "Account switcher": "Hesap değiştirici",
     "Accounts": "Hesaplar",
@@ -309,6 +309,7 @@
       "one": "Discord açıldığından beri {n} Görev tamamlandı.",
       "other": "Discord açıldığından beri {n} Görev tamamlandı."
     },
+    "Completing Quests": "Görevler tamamlanıyor",
     "Completing a Quest": "Görev tamamlanıyor",
     "Completing badges": "Rozetleri tamamlama",
     "Compress big files": "Büyük dosyaları küçült",
@@ -693,6 +694,7 @@
     "How fast hours add up": "Saatler ne kadar hızlı birikir",
     "How it works": "Nasıl çalışır",
     "How loud everyone sounds each time you join a voice channel.": "Bir ses kanalına her katıldığında herkesi ne kadar yüksek duyacağın.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Aynı anda kaç Görevin kabul edilip tamamlanacağı. Video Görevleri yine de telefondaki gibi tek tek yapılır.",
     "How many hours?": "Kaç saat?",
     "How you ask": "Nasıl istersin",
     "Hungarian": "Macarca",
@@ -1181,6 +1183,7 @@
     "Puts every hidden feature back in its group.": "Gizli her özelliği grubuna geri koyar.",
     "Quest Completer": "Görev Tamamlayıcı",
     "Quests": "Görevler",
+    "Quests at once": "Aynı anda Görev",
     "Quests banner": "Görevler afişi",
     "Quests button": "Görevler düğmesi",
     "Quests to complete": "Tamamlanacak Görevler",
@@ -1973,7 +1976,12 @@
       "one": "{n} DM",
       "other": "{n} DM"
     },
+    "{n} Quest": "{n} Görev",
     "{n} Quest done": "{n} Görev tamamlandı",
+    "{n} Quests": {
+      "one": "{n} Görev",
+      "other": "{n} Görev"
+    },
     "{n} Quests done": {
       "one": "{n} Görev tamamlandı",
       "other": "{n} Görev tamamlandı"

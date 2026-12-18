@@ -35,7 +35,7 @@
     "other": "Απομένουν περίπου {n} λεπτά."
   },
   "Accept new Quests": "Αποδοχή νέων Quests",
-  "Accepts new Quests for you, one at a time.": "Αποδέχεται νέα Quests για σένα, ένα-ένα.",
+  "Accepts new Quests for you whenever there's room.": "Αποδέχεται νέα Quests για σένα μόλις υπάρχει ελεύθερη θέση.",
   "Account": "Λογαριασμός",
   "Account switcher": "Εναλλαγή λογαριασμών",
   "Accounts": "Λογαριασμοί",
@@ -236,6 +236,7 @@
     "one": "Ολοκληρώθηκε {n} Quest από τότε που άνοιξε το Discord.",
     "other": "Ολοκληρώθηκαν {n} Quests από τότε που άνοιξε το Discord."
   },
+  "Completing Quests": "Ολοκλήρωση Quests σε εξέλιξη",
   "Completing a Quest": "Ολοκλήρωση Quest σε εξέλιξη",
   "Completing badges": "Ολοκλήρωση εμβλημάτων",
   "Compress big files": "Συμπίεση μεγάλων αρχείων",
@@ -551,6 +552,7 @@
   "How fast hours add up": "Πόσο γρήγορα μαζεύονται ώρες",
   "How it works": "Πώς λειτουργεί",
   "How loud everyone sounds each time you join a voice channel.": "Πόσο δυνατά ακούς όλους κάθε φορά που συνδέεσαι σε φωνητικό κανάλι.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Πόσα Quests γίνονται αποδεκτά και ολοκληρώνονται ταυτόχρονα. Τα Quests βίντεο εξακολουθούν να γίνονται ένα-ένα, όπως σε ένα κινητό.",
   "How many hours?": "Πόσες ώρες;",
   "How you ask": "Πώς ζητάς μετάφραση",
   "HypeSquad": "HypeSquad",
@@ -923,6 +925,7 @@
   "Puts every hidden feature back in its group.": "Επαναφέρει κάθε κρυφή λειτουργία στην ομάδα της.",
   "Quest Completer": "Αυτόματα Quests",
   "Quests": "Quests",
+  "Quests at once": "Quests ταυτόχρονα",
   "Quests banner": "Banner Quests",
   "Quests button": "Κουμπί Quests",
   "Quests to complete": "Quests προς ολοκλήρωση",
@@ -1585,7 +1588,12 @@
     "one": "{n} άμεσο μήνυμα",
     "other": "{n} άμεσα μηνύματα"
   },
+  "{n} Quest": "{n} Quest",
   "{n} Quest done": "{n} Quest ολοκληρώθηκε",
+  "{n} Quests": {
+    "one": "{n} Quest",
+    "other": "{n} Quests"
+  },
   "{n} Quests done": {
     "one": "{n} Quest ολοκληρώθηκε",
     "other": "{n} Quests ολοκληρώθηκαν"

@@ -97,7 +97,7 @@ You can also import `patches-<version>.mpp` from [Releases](https://github.com/x
 | | Material You colors | Colors from your wallpaper or a color you pick |
 | | Custom themes | Revenge and Vendetta themes |
 | | Icon packs | Replace Discord's icons with an icon pack |
-| **Quests** | Complete Quests automatically | Finishes video, Play and timed Activity Quests (not achievement Quests) |
+| **Quests** | Complete Quests automatically | Finishes video, Play and timed Activity Quests (not achievement Quests), one to three at a time |
 | | Complete badges automatically | **Risky, experimental.** Earns game-time badges in the background |
 | **Advanced** | Unlock Discord experiments | Dev Tools and Experiments in Settings (based on Experiments by maisy) |
 | | Keep Bluetooth audio clear in calls | Keeps headphones in music quality during calls |

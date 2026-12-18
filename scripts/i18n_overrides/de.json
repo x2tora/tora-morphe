@@ -35,7 +35,7 @@
     "other": "Noch etwa {n} Minuten."
   },
   "Accept new Quests": "Neue Quests annehmen",
-  "Accepts new Quests for you, one at a time.": "Nimmt neue Quests für dich an, eine nach der anderen.",
+  "Accepts new Quests for you whenever there's room.": "Nimmt neue Quests für dich an, sobald Platz frei ist.",
   "Account": "Account",
   "Account switcher": "Account-Wechsler",
   "Accounts": "Accounts",
@@ -236,6 +236,7 @@
     "one": "{n} Quest abgeschlossen, seit Discord geöffnet wurde.",
     "other": "{n} Quests abgeschlossen, seit Discord geöffnet wurde."
   },
+  "Completing Quests": "Quests werden abgeschlossen",
   "Completing a Quest": "Quest wird abgeschlossen",
   "Completing badges": "Abzeichen abschließen",
   "Compress big files": "Große Dateien verkleinern",
@@ -551,6 +552,7 @@
   "How fast hours add up": "Wie schnell Stunden zusammenkommen",
   "How it works": "So funktioniert's",
   "How loud everyone sounds each time you join a voice channel.": "Wie laut du alle hörst, jedes Mal wenn du einem Sprachkanal beitrittst.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Wie viele Quests gleichzeitig angenommen und abgeschlossen werden. Video-Quests laufen trotzdem nacheinander, wie auf einem Handy.",
   "How many hours?": "Wie viele Stunden?",
   "How you ask": "So fragst du",
   "HypeSquad": "HypeSquad",
@@ -923,6 +925,7 @@
   "Puts every hidden feature back in its group.": "Setzt jede ausgeblendete Funktion zurück in ihre Gruppe.",
   "Quest Completer": "Quest-Abschließer",
   "Quests": "Quests",
+  "Quests at once": "Quests gleichzeitig",
   "Quests banner": "Quest-Banner",
   "Quests button": "Quests-Button",
   "Quests to complete": "Abzuschließende Quests",
@@ -1585,7 +1588,12 @@
     "one": "{n} Direktnachricht",
     "other": "{n} Direktnachrichten"
   },
+  "{n} Quest": "{n} Quest",
   "{n} Quest done": "{n} Quest abgeschlossen",
+  "{n} Quests": {
+    "one": "{n} Quest",
+    "other": "{n} Quests"
+  },
   "{n} Quests done": {
     "one": "{n} Quest abgeschlossen",
     "other": "{n} Quests abgeschlossen"

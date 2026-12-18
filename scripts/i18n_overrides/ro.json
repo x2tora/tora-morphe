@@ -36,7 +36,7 @@
     "other": "Au mai rămas aproximativ {n} de minute."
   },
   "Accept new Quests": "Acceptă misiuni Quest noi",
-  "Accepts new Quests for you, one at a time.": "Acceptă pentru tine misiuni Quest noi, pe rând.",
+  "Accepts new Quests for you whenever there's room.": "Acceptă pentru tine misiuni Quest noi ori de câte ori e loc.",
   "Account": "Cont",
   "Account switcher": "Comutator de conturi",
   "Accounts": "Conturi",
@@ -240,6 +240,7 @@
     "one": "S-a finalizat {n} Quest de la deschiderea Discord.",
     "other": "S-au finalizat {n} de Quest-uri de la deschiderea Discord."
   },
+  "Completing Quests": "Se finalizează Quest-uri",
   "Completing a Quest": "Se finalizează un Quest",
   "Completing badges": "Finalizarea insignelor",
   "Compress big files": "Micșorează fișierele mari",
@@ -558,6 +559,7 @@
   "How fast hours add up": "Cât de repede se adună orele",
   "How it works": "Cum funcționează",
   "How loud everyone sounds each time you join a voice channel.": "Cât de tare îi auzi pe toți de fiecare dată când intri pe un canal vocal.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Câte Quest-uri sunt acceptate și finalizate în același timp. Misiunile Quest video merg tot pe rând, ca pe un telefon.",
   "How many hours?": "Câte ore?",
   "How you ask": "Cum ceri traducerea",
   "HypeSquad": "HypeSquad",
@@ -931,6 +933,7 @@
   "Puts every hidden feature back in its group.": "Pune fiecare funcție ascunsă înapoi în grupul ei.",
   "Quest Completer": "Finalizator de Quest-uri",
   "Quests": "Quest-uri",
+  "Quests at once": "Quest-uri deodată",
   "Quests banner": "Bannerul Quest-uri",
   "Quests button": "Butonul de quest-uri",
   "Quests to complete": "Quest-uri de finalizat",
@@ -1603,7 +1606,13 @@
     "one": "{n} MD",
     "other": "{n} de MD-uri"
   },
+  "{n} Quest": "{n} Quest",
   "{n} Quest done": "{n} Quest finalizat",
+  "{n} Quests": {
+    "few": "{n} Quest-uri",
+    "one": "{n} Quest",
+    "other": "{n} de Quest-uri"
+  },
   "{n} Quests done": {
     "few": "{n} Quest-uri finalizate",
     "one": "{n} Quest finalizat",

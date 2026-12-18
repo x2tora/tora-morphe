@@ -47,7 +47,7 @@
       "other": "Omtrent {n} minutter igjen."
     },
     "Accept new Quests": "Godta nye Quests",
-    "Accepts new Quests for you, one at a time.": "Godtar nye Quests for deg, én om gangen.",
+    "Accepts new Quests for you whenever there's room.": "Godtar nye Quests for deg når det er plass.",
     "Account": "Konto",
     "Account switcher": "Kontobytter",
     "Accounts": "Kontoer",
@@ -309,6 +309,7 @@
       "one": "Fullført {n} Quest siden Discord ble åpnet.",
       "other": "Fullført {n} Quests siden Discord ble åpnet."
     },
+    "Completing Quests": "Fullfører Quests",
     "Completing a Quest": "Fullfører en Quest",
     "Completing badges": "Fullfører merker",
     "Compress big files": "Gjør store filer mindre",
@@ -693,6 +694,7 @@
     "How fast hours add up": "Hvor raskt timene legges sammen",
     "How it works": "Slik fungerer det",
     "How loud everyone sounds each time you join a voice channel.": "Hvor høyt du hører alle, hver gang du blir med i en talekanal.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Hvor mange Quests som godtas og fullføres samtidig. Video-Quests tas fortsatt én om gangen, som på en telefon.",
     "How many hours?": "Hvor mange timer?",
     "How you ask": "Slik ber du om oversettelse",
     "Hungarian": "ungarsk",
@@ -1181,6 +1183,7 @@
     "Puts every hidden feature back in its group.": "Setter alle skjulte funksjoner tilbake i gruppen sin.",
     "Quest Completer": "Quest-fullfører",
     "Quests": "Quests",
+    "Quests at once": "Quests samtidig",
     "Quests banner": "Quests-banner",
     "Quests button": "Quests-knapp",
     "Quests to complete": "Quests som skal fullføres",
@@ -1973,7 +1976,12 @@
       "one": "{n} DM",
       "other": "{n} DM-er"
     },
+    "{n} Quest": "{n} Quest",
     "{n} Quest done": "{n} Quest fullført",
+    "{n} Quests": {
+      "one": "{n} Quest",
+      "other": "{n} Quests"
+    },
     "{n} Quests done": {
       "one": "{n} Quest fullført",
       "other": "{n} Quests fullført"

@@ -35,7 +35,7 @@
     "other": "Ungefär {n} minuter kvar."
   },
   "Accept new Quests": "Acceptera nya Quests",
-  "Accepts new Quests for you, one at a time.": "Accepterar nya Quests åt dig, ett i taget.",
+  "Accepts new Quests for you whenever there's room.": "Accepterar nya Quests åt dig när det finns plats.",
   "Account": "Konto",
   "Account switcher": "Kontoväxlare",
   "Accounts": "Konton",
@@ -236,6 +236,7 @@
     "one": "Slutfört {n} Quest sedan Discord öppnades.",
     "other": "Slutfört {n} Quests sedan Discord öppnades."
   },
+  "Completing Quests": "Slutför Quests",
   "Completing a Quest": "Slutför ett Quest",
   "Completing badges": "Slutför märken",
   "Compress big files": "Gör stora filer mindre",
@@ -551,6 +552,7 @@
   "How fast hours add up": "Hur snabbt timmarna läggs ihop",
   "How it works": "Så fungerar det",
   "How loud everyone sounds each time you join a voice channel.": "Hur högt du hör alla varje gång du ansluter till en röstkanal.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Hur många Quests som accepteras och slutförs samtidigt. Video-Quests körs fortfarande ett i taget, som på en telefon.",
   "How many hours?": "Hur många timmar?",
   "How you ask": "Så ber du om översättning",
   "HypeSquad": "HypeSquad",
@@ -923,6 +925,7 @@
   "Puts every hidden feature back in its group.": "Lägger tillbaka varje dold funktion i sin grupp.",
   "Quest Completer": "Slutför Quests",
   "Quests": "Quests",
+  "Quests at once": "Quests samtidigt",
   "Quests banner": "Quests-banner",
   "Quests button": "Quests-knapp",
   "Quests to complete": "Quests att slutföra",
@@ -1585,7 +1588,12 @@
     "one": "{n} DM",
     "other": "{n} DM"
   },
+  "{n} Quest": "{n} Quest",
   "{n} Quest done": "{n} Quest slutfört",
+  "{n} Quests": {
+    "one": "{n} Quest",
+    "other": "{n} Quests"
+  },
   "{n} Quests done": {
     "one": "{n} Quest slutfört",
     "other": "{n} Quests slutförda"

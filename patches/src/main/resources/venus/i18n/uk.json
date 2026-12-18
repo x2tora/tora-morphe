@@ -48,7 +48,7 @@
       "many": "Залишилося приблизно {n} хвилин."
     },
     "Accept new Quests": "Приймати нові завдання",
-    "Accepts new Quests for you, one at a time.": "Приймає за вас нові завдання по одному.",
+    "Accepts new Quests for you whenever there's room.": "Приймає за вас нові завдання, щойно звільняється місце.",
     "Account": "Обліковий запис",
     "Account switcher": "Перемикач акаунтів",
     "Accounts": "Акаунти",
@@ -313,6 +313,7 @@
       "few": "Виконано {n} завдання з моменту запуску Discord.",
       "many": "Виконано {n} завдань з моменту запуску Discord."
     },
+    "Completing Quests": "Виконання завдань",
     "Completing a Quest": "Виконання завдання",
     "Completing badges": "Отримання значків",
     "Compress big files": "Стискати великі файли",
@@ -701,6 +702,7 @@
     "How fast hours add up": "Як швидко накопичуються години",
     "How it works": "Як це працює",
     "How loud everyone sounds each time you join a voice channel.": "Наскільки гучно чути всіх під час кожного входу в голосовий канал.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Скільки завдань приймати й виконувати одночасно. Завдання з відео все одно виконуються по одному, як на телефоні.",
     "How many hours?": "Скільки годин?",
     "How you ask": "Як попросити переклад",
     "Hungarian": "угорська",
@@ -1190,6 +1192,7 @@
     "Puts every hidden feature back in its group.": "Повертає кожну приховану функцію до її групи.",
     "Quest Completer": "Автовиконання завдань",
     "Quests": "Завдання",
+    "Quests at once": "Завдань одночасно",
     "Quests banner": "Банер завдань",
     "Quests button": "Кнопка завдань",
     "Quests to complete": "Які завдання виконувати",
@@ -1992,7 +1995,13 @@
       "few": "{n} ОП",
       "many": "{n} ОП"
     },
+    "{n} Quest": "{n} завдання",
     "{n} Quest done": "Виконано {n} завдання",
+    "{n} Quests": {
+      "few": "{n} завдання",
+      "many": "{n} завдань",
+      "one": "{n} завдання"
+    },
     "{n} Quests done": {
       "one": "Виконано {n} завдання",
       "few": "Виконано {n} завдання",

@@ -35,7 +35,7 @@
     "other": "Omkring {n} minutter tilbage."
   },
   "Accept new Quests": "Accepter nye Quests",
-  "Accepts new Quests for you, one at a time.": "Accepterer nye Quests for dig, én ad gangen.",
+  "Accepts new Quests for you whenever there's room.": "Accepterer nye Quests for dig, når der er plads.",
   "Account": "Konto",
   "Account switcher": "Kontoskifter",
   "Accounts": "Konti",
@@ -236,6 +236,7 @@
     "one": "Fuldførte {n} Quest, siden Discord blev åbnet.",
     "other": "Fuldførte {n} Quests, siden Discord blev åbnet."
   },
+  "Completing Quests": "Fuldfører Quests",
   "Completing a Quest": "Fuldfører en Quest",
   "Completing badges": "Fuldfører emblemer",
   "Compress big files": "Komprimer store filer",
@@ -551,6 +552,7 @@
   "How fast hours add up": "Hvor hurtigt timerne tæller op",
   "How it works": "Sådan virker det",
   "How loud everyone sounds each time you join a voice channel.": "Hvor højt du hører alle, hver gang du tilslutter dig en talekanal.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Hvor mange Quests der accepteres og fuldføres på samme tid. Video-Quests tages stadig én ad gangen, ligesom på en telefon.",
   "How many hours?": "Hvor mange timer?",
   "How you ask": "Sådan beder du om oversættelse",
   "HypeSquad": "HypeSquad",
@@ -923,6 +925,7 @@
   "Puts every hidden feature back in its group.": "Sætter alle skjulte funktioner tilbage i deres gruppe.",
   "Quest Completer": "Quest-fuldfører",
   "Quests": "Quests",
+  "Quests at once": "Quests ad gangen",
   "Quests banner": "Quests-banner",
   "Quests button": "Quests-knap",
   "Quests to complete": "Quests, der skal fuldføres",
@@ -1585,7 +1588,12 @@
     "one": "{n} DM",
     "other": "{n} DM'er"
   },
+  "{n} Quest": "{n} Quest",
   "{n} Quest done": "{n} Quest fuldført",
+  "{n} Quests": {
+    "one": "{n} Quest",
+    "other": "{n} Quests"
+  },
   "{n} Quests done": {
     "one": "{n} Quest fuldført",
     "other": "{n} Quests fuldført"

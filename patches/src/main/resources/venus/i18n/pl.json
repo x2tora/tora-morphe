@@ -48,7 +48,7 @@
       "many": "Pozostało około {n} minut."
     },
     "Accept new Quests": "Przyjmuj nowe Questy",
-    "Accepts new Quests for you, one at a time.": "Przyjmuje za ciebie nowe Questy, jeden po drugim.",
+    "Accepts new Quests for you whenever there's room.": "Przyjmuje za ciebie nowe Questy, gdy tylko jest miejsce.",
     "Account": "Konto",
     "Account switcher": "Przełącznik kont",
     "Accounts": "Konta",
@@ -313,6 +313,7 @@
       "few": "Ukończono {n} Questy od otwarcia Discorda.",
       "many": "Ukończono {n} Questów od otwarcia Discorda."
     },
+    "Completing Quests": "Wykonywanie Questów",
     "Completing a Quest": "Wykonywanie Questa",
     "Completing badges": "Zdobywanie odznak",
     "Compress big files": "Zmniejszaj duże pliki",
@@ -701,6 +702,7 @@
     "How fast hours add up": "Jak szybko przybywa godzin",
     "How it works": "Jak to działa",
     "How loud everyone sounds each time you join a voice channel.": "Jak głośno słyszysz wszystkich za każdym razem, gdy dołączasz do kanału głosowego.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Ile Questów jest przyjmowanych i wykonywanych naraz. Questy wideo i tak idą po kolei, jak na telefonie.",
     "How many hours?": "Ile godzin?",
     "How you ask": "Jak poprosić o tłumaczenie",
     "Hungarian": "węgierski",
@@ -1190,6 +1192,7 @@
     "Puts every hidden feature back in its group.": "Przywraca każdą ukrytą funkcję do jej grupy.",
     "Quest Completer": "Automatyzacja Questów",
     "Quests": "Questy",
+    "Quests at once": "Questy naraz",
     "Quests banner": "Baner Questów",
     "Quests button": "Przycisk questów",
     "Quests to complete": "Questy do wykonania",
@@ -1992,7 +1995,13 @@
       "few": "{n} PW",
       "many": "{n} PW"
     },
+    "{n} Quest": "{n} Quest",
     "{n} Quest done": "Ukończono {n} Quest",
+    "{n} Quests": {
+      "few": "{n} Questy",
+      "many": "{n} Questów",
+      "one": "{n} Quest"
+    },
     "{n} Quests done": {
       "one": "Ukończono {n} Quest",
       "few": "Ukończono {n} Questy",

@@ -47,7 +47,7 @@
       "other": "Остават около {n} минути."
     },
     "Accept new Quests": "Приемане на нови Quest мисии",
-    "Accepts new Quests for you, one at a time.": "Приема нови Quest мисии вместо вас, една по една.",
+    "Accepts new Quests for you whenever there's room.": "Приема нови Quest мисии вместо вас, щом има място.",
     "Account": "Профил",
     "Account switcher": "Превключване на профили",
     "Accounts": "Профили",
@@ -309,6 +309,7 @@
       "one": "{n} Quest мисия изпълнена, откакто Discord е отворен.",
       "other": "{n} Quest мисии изпълнени, откакто Discord е отворен."
     },
+    "Completing Quests": "Изпълняват се Quest мисии",
     "Completing a Quest": "Изпълнява се Quest мисия",
     "Completing badges": "Изпълнение на значки",
     "Compress big files": "Свиване на големи файлове",
@@ -693,6 +694,7 @@
     "How fast hours add up": "Колко бързо се трупат часове",
     "How it works": "Как работи",
     "How loud everyone sounds each time you join a voice channel.": "Колко силно чуваш всички при всяко влизане в гласов канал.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Колко Quest мисии да се приемат и изпълняват едновременно. Видео Quest мисиите пак вървят една по една, както на телефон.",
     "How many hours?": "Колко часа?",
     "How you ask": "Как да поискате превод",
     "Hungarian": "унгарски",
@@ -1181,6 +1183,7 @@
     "Puts every hidden feature back in its group.": "Връща всяка скрита функция в нейната група.",
     "Quest Completer": "Автоматични Quests",
     "Quests": "Quest мисии",
+    "Quests at once": "Quest мисии наведнъж",
     "Quests banner": "Банер за Quest мисии",
     "Quests button": "Бутон за Quest мисии",
     "Quests to complete": "Quest мисии за изпълнение",
@@ -1973,7 +1976,12 @@
       "one": "{n} лично съобщение",
       "other": "{n} лични съобщения"
     },
+    "{n} Quest": "{n} Quest мисия",
     "{n} Quest done": "{n} изпълнена Quest мисия",
+    "{n} Quests": {
+      "one": "{n} Quest мисия",
+      "other": "{n} Quest мисии"
+    },
     "{n} Quests done": {
       "one": "{n} изпълнена Quest мисия",
       "other": "{n} изпълнени Quest мисии"

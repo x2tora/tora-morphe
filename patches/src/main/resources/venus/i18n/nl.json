@@ -47,7 +47,7 @@
       "other": "Nog ongeveer {n} minuten."
     },
     "Accept new Quests": "Nieuwe Quests accepteren",
-    "Accepts new Quests for you, one at a time.": "Accepteert nieuwe Quests voor je, één voor één.",
+    "Accepts new Quests for you whenever there's room.": "Accepteert nieuwe Quests voor je zodra er plek is.",
     "Account": "Account",
     "Account switcher": "Accountwisselaar",
     "Accounts": "Accounts",
@@ -309,6 +309,7 @@
       "one": "{n} Quest voltooid sinds Discord is geopend.",
       "other": "{n} Quests voltooid sinds Discord is geopend."
     },
+    "Completing Quests": "Bezig met Quests",
     "Completing a Quest": "Bezig met een Quest",
     "Completing badges": "Badges voltooien",
     "Compress big files": "Grote bestanden verkleinen",
@@ -693,6 +694,7 @@
     "How fast hours add up": "Hoe snel uren oplopen",
     "How it works": "Zo werkt het",
     "How loud everyone sounds each time you join a voice channel.": "Hoe hard je iedereen hoort, elke keer dat je een spraakkanaal binnengaat.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Hoeveel Quests er tegelijk worden geaccepteerd en voltooid. Video-Quests gaan nog steeds één voor één, net als op een telefoon.",
     "How many hours?": "Hoeveel uur?",
     "How you ask": "Zo vraag je het",
     "Hungarian": "Hongaars",
@@ -1181,6 +1183,7 @@
     "Puts every hidden feature back in its group.": "Zet elke verborgen functie terug in zijn groep.",
     "Quest Completer": "Quest-voltooier",
     "Quests": "Quests",
+    "Quests at once": "Quests tegelijk",
     "Quests banner": "Quests-banner",
     "Quests button": "Questsknop",
     "Quests to complete": "Te voltooien Quests",
@@ -1973,7 +1976,12 @@
       "one": "{n} DM",
       "other": "{n} DM's"
     },
+    "{n} Quest": "{n} Quest",
     "{n} Quest done": "{n} Quest voltooid",
+    "{n} Quests": {
+      "one": "{n} Quest",
+      "other": "{n} Quests"
+    },
     "{n} Quests done": {
       "one": "{n} Quest voltooid",
       "other": "{n} Quests voltooid"

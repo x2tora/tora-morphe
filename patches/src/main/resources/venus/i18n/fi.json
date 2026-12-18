@@ -47,7 +47,7 @@
       "other": "Noin {n} minuuttia jäljellä."
     },
     "Accept new Quests": "Hyväksy uudet Questit",
-    "Accepts new Quests for you, one at a time.": "Hyväksyy uudet Questit puolestasi yksi kerrallaan.",
+    "Accepts new Quests for you whenever there's room.": "Hyväksyy uudet Questit puolestasi aina, kun tilaa vapautuu.",
     "Account": "Tili",
     "Account switcher": "Tilin vaihto",
     "Accounts": "Tilit",
@@ -309,6 +309,7 @@
       "one": "{n} Quest suoritettu Discordin avaamisen jälkeen.",
       "other": "{n} Questia suoritettu Discordin avaamisen jälkeen."
     },
+    "Completing Quests": "Suoritetaan Questeja",
     "Completing a Quest": "Suoritetaan Questia",
     "Completing badges": "Merkkien suorittaminen",
     "Compress big files": "Pienennä isot tiedostot",
@@ -693,6 +694,7 @@
     "How fast hours add up": "Kuinka nopeasti tunteja kertyy",
     "How it works": "Näin se toimii",
     "How loud everyone sounds each time you join a voice channel.": "Kuinka kovaa kuulet muut aina, kun liityt puhekanavalle.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Kuinka monta Questia hyväksytään ja suoritetaan samaan aikaan. Video-Questit suoritetaan silti yksi kerrallaan, kuten puhelimessa.",
     "How many hours?": "Montako tuntia?",
     "How you ask": "Näin pyydät käännöstä",
     "Hungarian": "unkari",
@@ -1181,6 +1183,7 @@
     "Puts every hidden feature back in its group.": "Palauttaa kaikki piilotetut ominaisuudet omaan ryhmäänsä.",
     "Quest Completer": "Quest-suorittaja",
     "Quests": "Questit",
+    "Quests at once": "Questeja kerralla",
     "Quests banner": "Quest-banneri",
     "Quests button": "Questit-painike",
     "Quests to complete": "Suoritettavat Questit",
@@ -1973,7 +1976,12 @@
       "one": "{n} yksityisviesti",
       "other": "{n} yksityisviestiä"
     },
+    "{n} Quest": "{n} Quest",
     "{n} Quest done": "{n} Quest suoritettu",
+    "{n} Quests": {
+      "one": "{n} Quest",
+      "other": "{n} Questia"
+    },
     "{n} Quests done": {
       "one": "{n} Quest suoritettu",
       "other": "{n} Questia suoritettu"

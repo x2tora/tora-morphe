@@ -48,7 +48,7 @@
       "other": "Liko apie {n} minučių."
     },
     "Accept new Quests": "Priimti naujas Quest užduotis",
-    "Accepts new Quests for you, one at a time.": "Po vieną priima naujas Quest užduotis už tave.",
+    "Accepts new Quests for you whenever there's room.": "Priima naujas Quest užduotis už tave, kai tik atsiranda vietos.",
     "Account": "Paskyra",
     "Account switcher": "Paskyrų perjungiklis",
     "Accounts": "Paskyros",
@@ -313,6 +313,7 @@
       "few": "Nuo Discord atidarymo atliktos {n} Quest užduotys.",
       "other": "Nuo Discord atidarymo atlikta {n} Quest užduočių."
     },
+    "Completing Quests": "Vykdomos kelios Quest užduotys",
     "Completing a Quest": "Vykdoma Quest užduotis",
     "Completing badges": "Ženklelių rinkimas",
     "Compress big files": "Sumažinti didelius failus",
@@ -700,6 +701,7 @@
     "How fast hours add up": "Kaip greitai kaupiasi valandos",
     "How it works": "Kaip tai veikia",
     "How loud everyone sounds each time you join a voice channel.": "Kaip garsiai girdėsi visus kaskart prisijungęs prie balso kanalo.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Kiek Quest užduočių priimama ir vykdoma vienu metu. Vaizdo įrašų Quest užduotys vis tiek vykdomos po vieną, kaip telefone.",
     "How many hours?": "Kiek valandų?",
     "How you ask": "Kaip paprašyti vertimo",
     "Hungarian": "vengrų",
@@ -1189,6 +1191,7 @@
     "Puts every hidden feature back in its group.": "Grąžina kiekvieną paslėptą funkciją į jos grupę.",
     "Quest Completer": "Quest užduočių vykdytojas",
     "Quests": "Quest užduotys",
+    "Quests at once": "Quest užduočių vienu metu",
     "Quests banner": "Quest reklamjuostė",
     "Quests button": "Quest užduočių mygtukas",
     "Quests to complete": "Vykdomos Quest užduotys",
@@ -1991,7 +1994,13 @@
       "few": "{n} AŽ",
       "other": "{n} AŽ"
     },
+    "{n} Quest": "{n} užduotis",
     "{n} Quest done": "Atlikta {n} Quest užduotis",
+    "{n} Quests": {
+      "few": "{n} užduotys",
+      "one": "{n} užduotis",
+      "other": "{n} užduočių"
+    },
     "{n} Quests done": {
       "one": "Atlikta {n} Quest užduotis",
       "few": "Atliktos {n} Quest užduotys",

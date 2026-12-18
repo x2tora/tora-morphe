@@ -35,7 +35,7 @@
     "other": "Körülbelül {n} perc van hátra."
   },
   "Accept new Quests": "Új Questek elfogadása",
-  "Accepts new Quests for you, one at a time.": "Elfogadja helyetted az új Questeket, egyenként.",
+  "Accepts new Quests for you whenever there's room.": "Elfogadja helyetted az új Questeket, amint van szabad hely.",
   "Account": "Fiók",
   "Account switcher": "Fiókváltó",
   "Accounts": "Fiókok",
@@ -236,6 +236,7 @@
     "one": "{n} Quest teljesítve a Discord megnyitása óta.",
     "other": "{n} Quest teljesítve a Discord megnyitása óta."
   },
+  "Completing Quests": "Questek teljesítése folyamatban",
   "Completing a Quest": "Quest teljesítése folyamatban",
   "Completing badges": "Jelvények teljesítése",
   "Compress big files": "Nagy fájlok kisebbre tömörítése",
@@ -551,6 +552,7 @@
   "How fast hours add up": "Milyen gyorsan gyűlnek az órák",
   "How it works": "Hogyan működik",
   "How loud everyone sounds each time you join a voice channel.": "Milyen hangosan hallasz mindenkit, valahányszor csatlakozol egy hangcsatornához.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Hány Quest legyen egyszerre elfogadva és teljesítve. A videós Questek továbbra is egyenként mennek, mint egy telefonon.",
   "How many hours?": "Hány óra?",
   "How you ask": "Így kérhetsz fordítást",
   "HypeSquad": "HypeSquad",
@@ -923,6 +925,7 @@
   "Puts every hidden feature back in its group.": "Minden rejtett funkciót visszatesz a saját csoportjába.",
   "Quest Completer": "Quest-teljesítő",
   "Quests": "Questek",
+  "Quests at once": "Egyszerre futó Questek",
   "Quests banner": "Questek szalagja",
   "Quests button": "Questek gomb",
   "Quests to complete": "Teljesítendő Questek",
@@ -1585,7 +1588,12 @@
     "one": "{n} közvetlen üzenet",
     "other": "{n} közvetlen üzenet"
   },
+  "{n} Quest": "{n} Quest",
   "{n} Quest done": "{n} Quest teljesítve",
+  "{n} Quests": {
+    "one": "{n} Quest",
+    "other": "{n} Quest"
+  },
   "{n} Quests done": {
     "one": "{n} Quest teljesítve",
     "other": "{n} Quest teljesítve"

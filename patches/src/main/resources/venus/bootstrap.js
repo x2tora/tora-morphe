@@ -99,7 +99,7 @@
     const settings = { debugLog: true, crashScreen: true, picker: false, voice: false, copyBios: false, favouriteAnything: false, freeNitro: false, emojis: true, stickers: true, hyperlinks: true,
         noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
         jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize:false, pastelAll:false, pastelContent:false, platformIndicators:false, piDmHeader:true, piUserList:true, piProfile:true, piHideMobile:true, reviewDB:false, reviewWarning:true, readAll:false, readAllMode:"guilds",
-        quests:false, questsVideo:true, questsPlay:true, questsActivity:true, questsEnroll:true,
+        quests:false, questsVideo:true, questsPlay:true, questsActivity:true, questsEnroll:true, questsAtOnce:1,
         badges:false, badgesGameTime:true, badgesUniqueGames:true, badgesCycleMinutes:15, badgesGamesAtOnce:2, systemFont:false, systemFontSource:"phone",
         systemEmoji:false, systemEmojiSource:"phone", gestures:false, gestureOwn:"edit", gestureTripleDelete:true,
         validUser:false, youBarSettings:false, splitMessages:false,
@@ -125,7 +125,7 @@
             debugLog: true, crashScreen: true, picker: false, voice: false, copyBios: false, favouriteAnything: false, freeNitro: false, emojis: true, stickers: true, hyperlinks: true,
             noTyping: false, quickDelete: false, noDelete: false, noDeleteSave: false, noDeleteLimit: 0, noDeleteEdits: true, noDeleteColor: "default", noDeleteBrightness: 50, noDeleteLogDeleted: true, noDeleteLogEdits: true, noDeleteLogOwn: false, noDeleteLogBots: false,
             jumpToTop: false, hiddenChannels: false, hiddenChannelsMenu: true, pastelize: false, pastelAll: false, pastelContent: false, platformIndicators: false, piDmHeader: true, piUserList: true, piProfile: true, piHideMobile: true, reviewDB: false, reviewWarning: true, readAll: false, readAllMode: "guilds",
-            quests: false, questsVideo: true, questsPlay: true, questsActivity: true, questsEnroll: true,
+            quests: false, questsVideo: true, questsPlay: true, questsActivity: true, questsEnroll: true, questsAtOnce: 1,
             badges: false, badgesGameTime: true, badgesUniqueGames: true, badgesCycleMinutes: 15, badgesGamesAtOnce: 2, systemFont: false, systemFontSource: "phone",
             systemEmoji: false, systemEmojiSource: "phone", gestures: false, gestureOwn: "edit", gestureTripleDelete: true,
             validUser: false, youBarSettings: false, splitMessages: false,
@@ -229,6 +229,9 @@
     // Running games counted at the same time for Game time; 1 is one game, like before.
     const BADGE_AT_ONCE = [1, 2, 3];
     function badgeAtOnce(value) { const n = Math.floor(Number(value)); return BADGE_AT_ONCE.includes(n) ? n : 2; }
+    // Quests accepted and worked on at the same time by Complete Quests automatically; 1 is one Quest after another.
+    const QUEST_AT_ONCE = [1, 2, 3];
+    function questAtOnce(value) { const n = Math.floor(Number(value)); return QUEST_AT_ONCE.includes(n) ? n : 1; }
     function badgeCycleMinutes(value) { const n = Math.floor(Number(value)); return Number.isFinite(n) ? Math.max(BADGE_CYCLE_MIN, Math.min(BADGE_CYCLE_MAX, n)) : 30; }
     function listenAlongOffsetValue(value) { const n = Math.round(Number(value)); return Number.isFinite(n) ? Math.max(-10, Math.min(10, n)) : 0; }
     function brightness(value) { const n = Math.round(Number(value)); return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 50; }
@@ -488,6 +491,7 @@
         if (key === "listenAlongOffset") return listenAlongOffsetValue(value);
         if (key === "badgesCycleMinutes") return badgeCycleMinutes(value);
         if (key === "badgesGamesAtOnce") return badgeAtOnce(value);
+        if (key === "questsAtOnce") return questAtOnce(value);
         if (key === "fixEmbedsSites") return fixSitesText(value);
         if (key === "fixEmbedsOptions") return fixOptionsClean(value);
         if (key === "translateSkip") return translateSkipText(value);
@@ -665,6 +669,13 @@
             if (n === settings.badgesGamesAtOnce && status.storage !== "loading" && status.storage !== "waiting") return true;
             settings.badgesGamesAtOnce = n; dirty.add(key); save();
             if (features.badges) badgesSettingChanged(key, n);
+            notify(key); return true;
+        }
+        if (key === "questsAtOnce") {
+            const n = questAtOnce(value);
+            if (n === settings.questsAtOnce && status.storage !== "loading" && status.storage !== "waiting") return true;
+            settings.questsAtOnce = n; dirty.add(key); save();
+            if (features.quests) questsSettingChanged(key, n);
             notify(key); return true;
         }
         if (key === "messageHighlightThickness") {
@@ -1396,7 +1407,8 @@
         reminders:["Reminder", "Remind me", "Snooze", "Alarm", "Later", "Schedule", "Time", "Timezone"],
         appLock:["App lock", "PIN", "Passcode", "Lock screen", "Security"],
         mediaEditor:["Trim", "Cut", "Mute", "Remove audio", "Video editor", "Audio editor", "Clip"],
-        latexRender:["LaTeX", "Math", "Formula", "Equation", "KaTeX", "MathML", "Calculus", "Symbols"]};
+        latexRender:["LaTeX", "Math", "Formula", "Equation", "KaTeX", "MathML", "Calculus", "Symbols"],
+        quests:["Quests at once", "Video Quests", "Play Quests", "Activity Quests", "Accept new Quests"]};
     function searchFold(text) {
         let out = String(text || "").toLowerCase();
         // Hermes has normalize only with Intl; without it, accents simply have to match.
@@ -5444,7 +5456,11 @@
     const QUEST_REFETCH_MS = 30 * 60 * 1000, QUEST_REFETCH_JITTER_MS = 10 * 60 * 1000, QUEST_RETRY_MS = 30 * 60 * 1000, QUEST_REFUSED_MS = 6 * 60 * 60 * 1000, QUEST_OFFLINE_MS = 5 * 60 * 1000;
     // Heartbeats in a row that Discord answers without counting any more time before Quest Completer gives up for now.
     const QUEST_STALLED_BEATS = 5;
-    const quest = {store:null, dispatcher:null, generation:0, running:null, enrolling:false, skip:new Map(), enrollBlockedUntil:0,
+    // Accepted here: a Quest just accepted still counts toward Quests at once until QuestStore shows it accepted.
+    const QUEST_ACCEPT_PENDING_MS = 60000;
+    // running: the Quests being worked on, oldest first (at most Quests at once). accepted: Quest ID -> until when a
+    // Quest Venus just accepted counts as in progress, so it's neither accepted twice nor left out of the count.
+    const quest = {store:null, dispatcher:null, generation:0, running:[], accepted:new Map(), enrolling:false, skip:new Map(), enrollBlockedUntil:0,
         scanTimer:undefined, refetchTimer:undefined, user:null, completed:0, last:"", error:"", desktop:null, executables:new Map(),
         videoAt:new Map()};
     function questSleep(ms) { return new Promise(resolve => { later(resolve, ms); }); }
@@ -5674,7 +5690,12 @@
         let all;
         try { all = store.quests; } catch (_) { return; }
         if (!all || typeof all.values !== "function") return;
-        const now = Date.now(), ready = [], waiting = [], expMap = new Map(), onScreen = isAppActive();
+        const now = Date.now(), limit = questAtOnce(settings.questsAtOnce), ready = [], waiting = [], onScreen = isAppActive();
+        const running = new Set(quest.running.map(entry => entry.id));
+        // Quests at once counts every open Quest Venus can do that is accepted, not only the ones running right now: a
+        // video paused in the background still shows as in progress in Discord, so nothing new is accepted past the limit.
+        let inProgress = 0, videoInProgress = false;
+        for (const [id, until] of quest.accepted) if (until <= now) quest.accepted.delete(id);
         for (const item of all.values()) {
             if (!item || typeof item.id !== "string" || !item.config) continue;
             if (item.userStatus && item.userStatus.completedAt) continue;
@@ -5682,21 +5703,36 @@
             if (expires <= now + 60000 || (quest.skip.get(item.id) || 0) > now) continue;
             const task = questTask(item);
             if (!task) continue;
-            expMap.set(item, Number.isFinite(expires) ? expires : Infinity);
-            // A video Quest only plays on screen (questVideo), so in the background it must not hold the one running
-            // slot: Play and Activity Quests, which desktop reports while unfocused, go ahead of it instead.
-            if (item.userStatus && item.userStatus.enrolledAt) { if (onScreen || task.kind !== "video") ready.push(item); }
-            else if (settings.questsEnroll) waiting.push(item);
+            const candidate = {item, task, expires:Number.isFinite(expires) ? expires : Infinity};
+            const accepted = !!(item.userStatus && item.userStatus.enrolledAt);
+            if (accepted) quest.accepted.delete(item.id);
+            if (accepted || quest.accepted.has(item.id)) {
+                inProgress++;
+                if (task.kind === "video") videoInProgress = true;
+                // A video Quest only plays on screen (questVideo), so in the background it must not hold a running
+                // slot: Play and Activity Quests, which desktop reports while unfocused, go ahead of it instead.
+                if (accepted && !running.has(item.id) && (onScreen || task.kind !== "video")) ready.push(candidate);
+            } else if (settings.questsEnroll) waiting.push(candidate);
         }
         // Soonest-expiring first, so nothing runs out while another quest is going.
-        const soonest = (a, b) => expMap.get(a) - expMap.get(b);
+        const soonest = (a, b) => a.expires - b.expires;
         if (ready.length > 1) ready.sort(soonest);
         if (waiting.length > 1) waiting.sort(soonest);
         const blocked = quest.enrollBlockedUntil > now || questTime(questFlag(store, "questEnrollmentBlockedUntil")) > now;
         // An accept says it came from the Quests screen (QUEST_HOME_MOBILE), which you can only tap with Discord open.
         // Sent from the background it carried client_app_state "background", which no real tap can. Wait for Discord.
-        if (waiting.length && !quest.enrolling && !blocked && onScreen) questEnroll(waiting[0]);
-        if (!quest.running && ready.length) questRun(ready[0]);
+        // A phone plays one video at a time, so a second video Quest isn't accepted while one is in progress.
+        if (inProgress < limit && !quest.enrolling && !blocked && onScreen) {
+            const next = waiting.find(candidate => candidate.task.kind !== "video" || !videoInProgress);
+            if (next) questEnroll(next.item);
+        }
+        if (quest.running.length >= limit) return;
+        const videoRunning = quest.running.some(entry => entry.task.kind === "video");
+        const startable = ready.filter(candidate => candidate.task.kind !== "video" || !videoRunning);
+        if (!startable.length) return;
+        questRun(startable[0].item, startable[0].task);
+        // One start per scan, a few seconds apart, so several Quests' first reports don't go out in the same instant.
+        if (quest.running.length < limit && startable.length > 1) questsSchedule(2000 + Math.floor(Math.random() * 2000));
     }
     // Accepting one at a time, a few seconds apart. Includes Discord's own QuestDataUtils (7652) ad decision and
     // sealed metadata fields (matching _enrollInQuest in 9474) so the enrollment body is identical to a manual tap.
@@ -5722,6 +5758,7 @@
         questRequest("/quests/" + id + "/enroll", questEnrollBody(id), undefined, undefined,
             () => generation === quest.generation && enabled("quests") && settings.questsEnroll && isAppActive() && !!questTask(item) && questOpen(item, Date.now())).then(response => {
             if (!response || generation !== quest.generation) return;
+            quest.accepted.set(id, Date.now() + QUEST_ACCEPT_PENDING_MS);
             const status = questUserStatus(response && response.body);
             if (!status || !questDispatch({type:"QUESTS_ENROLL_SUCCESS", enrolledQuestUserStatus:status})) questsFetch(true);
         }, error => {
@@ -5739,10 +5776,10 @@
             questsSchedule(3000 + Math.floor(Math.random() * 2000));
         });
     }
-    function questActive(entry) { return quest.running === entry && entry.generation === quest.generation && enabled("quests"); }
-    function questRun(item) {
-        const task = questTask(item), entry = {id:item.id, task, generation:quest.generation, name:questName(item)};
-        quest.running = entry;
+    function questActive(entry) { return entry.generation === quest.generation && enabled("quests") && quest.running.includes(entry); }
+    function questRun(item, task) {
+        const entry = {id:item.id, task, generation:quest.generation, name:questName(item)};
+        quest.running.push(entry);
         backgroundSync();
         notify("quests");
         const work = task.kind === "video" ? questVideo(entry, item) : task.kind === "play" ? questPlay(entry) : questActivity(entry);
@@ -5753,20 +5790,31 @@
             quest.skip.set(entry.id, Date.now() + 10 * 60 * 1000);
             questStatus("Completed {name}.", false, {name:entry.name});
         }, error => {
-            if (entry.generation !== quest.generation) return;
+            // A Quest stopped on purpose (fewer at once, its type turned off) waits for a slot; it didn't fail.
+            if (entry.stopped || entry.generation !== quest.generation) return;
             const wait = questRetryAfter(error);
             quest.skip.set(entry.id, Date.now() + Math.max(wait, QUEST_RETRY_MS));
             questStatus("Couldn't finish {name}: {problem}", true, {name:entry.name, problem:String(error && error.message || error)});
         }).then(() => {
-            if (quest.running === entry) { quest.running = null; backgroundSync(); notify("quests"); }
+            const at = quest.running.indexOf(entry);
+            if (at >= 0) { quest.running.splice(at, 1); backgroundSync(); notify("quests"); }
             if (entry.generation === quest.generation) questsSchedule(2000 + Math.floor(Math.random() * 2000));
         });
     }
+    // Stops one running Quest on the same account and leaves it accepted, to be picked up again when a slot is free.
+    // Its loop sees it's no longer running (questActive) and ends at its next step.
+    function questDrop(entry) {
+        const at = quest.running.indexOf(entry);
+        if (at < 0) return;
+        entry.stopped = true;
+        questTerminate(entry);
+        quest.running.splice(at, 1);
+    }
     // Mirrors the server's answer into QuestStore, so Discord's own Quest screens stay right.
-    // How far the running Quest is, for the progress bar on the Quests page. Only that page listens.
+    // How far a running Quest is, for its progress bar on the Quests page. Only that page listens.
     function questProgressed(entry, value) {
         const n = Number(value);
-        if (!Number.isFinite(n) || quest.running !== entry) return;
+        if (!Number.isFinite(n) || !quest.running.includes(entry)) return;
         entry.progress = Math.max(0, Math.min(entry.task.target, n));
         notify("quests");
     }
@@ -5964,9 +6012,9 @@
     }
     // Stops everything in flight: switching it off, logging out, or another account signing in.
     function questsStop(graceful) {
-        if (graceful) questTerminate(quest.running);
+        if (graceful) quest.running.forEach(entry => questTerminate(entry));
         quest.generation++;
-        quest.running = null; quest.enrolling = false; quest.enrollBlockedUntil = 0; quest.skip.clear();
+        quest.running = []; quest.accepted.clear(); quest.enrolling = false; quest.enrollBlockedUntil = 0; quest.skip.clear();
         if (global.clearTimeout) {
             if (quest.scanTimer !== undefined) global.clearTimeout(quest.scanTimer);
             if (quest.refetchTimer !== undefined) global.clearTimeout(quest.refetchTimer);
@@ -5995,47 +6043,67 @@
     // Discord can connect before the saved settings finish loading. Quest Completer was still off at that
     // moment, so it never started until the next reconnect. Start it now if Discord is already connected.
     function questsLoaded() {
-        if (quest.user && quest.refetchTimer === undefined && !quest.running) questsStart(8000);
+        if (quest.user && quest.refetchTimer === undefined && !quest.running.length) questsStart(8000);
     }
+    const QUEST_KIND_SETTINGS = {questsVideo:"video", questsPlay:"play", questsActivity:"activity"};
     function questsSettingChanged(key, value) {
         if (key === "quests" && !value) { questsStop(true); return; }
         if (!enabled("quests")) return;
         if (key === "quests") { questsStart(1000); return; }
-        // Turning a quest type off stops that kind if it's the one running.
-        const running = quest.running && quest.running.task;
-        if (!value && running && (key === "questsVideo" && running.kind === "video" || key === "questsActivity" && running.kind === "activity" ||
-            key === "questsPlay" && running.kind === "play")) {
-            questTerminate(quest.running);
-            quest.generation++; quest.running = null; quest.enrolling = false;
-            if (quest.scanTimer !== undefined && global.clearTimeout) global.clearTimeout(quest.scanTimer);
-            quest.scanTimer = undefined;
-            backgroundSync();
-        }
+        // Fewer at once stops the Quests started last; turning a Quest type off stops the ones of that kind. Both stay
+        // accepted, and the rest keep going.
+        const kind = !value && QUEST_KIND_SETTINGS[key];
+        const drop = key === "questsAtOnce" ? quest.running.slice(questAtOnce(value)) : kind ? quest.running.filter(entry => entry.task.kind === kind) : [];
+        if (drop.length) { drop.forEach(questDrop); backgroundSync(); notify("quests"); }
         questsSchedule(1000);
+    }
+    // How long a running Quest has left, in whole minutes, or 0 before its first report.
+    function questMinutesLeft(entry) {
+        return questShare(entry) != null ? Math.max(0, Math.ceil((entry.task.target - entry.progress) / 60)) : 0;
     }
     function questStatusText() {
         if (!enabled("quests")) return "Turned off. Switch it on in Features to start.";
         // The card's title already says what's happening, so the first line adds to it instead of repeating it.
+        // Several Quests at once are listed under the text instead, each with its own bar (questRunningList).
         const lines = [];
-        if (quest.running) {
-            const share = questShare(), left = share != null ? Math.ceil((quest.running.task.target - quest.running.progress) / 60) : 0;
-            lines.push(tr("Now: {name}.", {name:quest.running.name}) + (share != null && left > 0 ? " " + pl(left, "About {n} minute left.", "About {n} minutes left.") : ""));
-        } else if (!questTypesOn()) lines.push(tr("Turn on at least one Quest type below."));
-        else if (!quest.completed) lines.push(tr(settings.questsEnroll ? "Starts the next Quest by itself as soon as one is available." : "Starts as soon as you accept a Quest."));
+        if (quest.running.length === 1) {
+            const entry = quest.running[0], left = questMinutesLeft(entry);
+            lines.push(tr("Now: {name}.", {name:entry.name}) + (left > 0 ? " " + pl(left, "About {n} minute left.", "About {n} minutes left.") : ""));
+        } else if (!quest.running.length) {
+            if (!questTypesOn()) lines.push(tr("Turn on at least one Quest type below."));
+            else if (!quest.completed) lines.push(tr(settings.questsEnroll ? "Starts the next Quest by itself as soon as one is available." : "Starts as soon as you accept a Quest."));
+        }
         if (quest.completed) lines.push(pl(quest.completed, "Completed {n} Quest since Discord opened.", "Completed {n} Quests since Discord opened."));
         if (quest.last) lines.push(tr("Last: {name}", {name:tr(quest.last.text, quest.last.vars)}));
         if (quest.error) lines.push(tr(quest.error.text, quest.error.vars));
         return lines.join("\n");
     }
-    // The running Quest's progress, 0 to 1, or null before its first report.
-    function questShare() {
-        const entry = quest.running, target = entry && entry.task && entry.task.target;
+    // A running Quest's progress, 0 to 1, or null before its first report.
+    function questShare(entry) {
+        const target = entry && entry.task && entry.task.target;
         return entry && target > 0 && typeof entry.progress === "number" ? entry.progress / target : null;
+    }
+    // The status card's footer: one bar for a single Quest, or each running Quest's name, time left and bar.
+    function questRunningList() {
+        const running = quest.running;
+        if (running.length === 1) return questShare(running[0]) != null ? el(VenusProgress, {key:"progress:" + running[0].id, value:questShare(running[0])}) : null;
+        if (!running.length) return null;
+        const Text = inspectedExport(5919, "Text");
+        const line = (value, variant, color, fallback, extra) => Text ? el(Text, Object.assign({variant, color}, extra), value) : el(RN.Text, Object.assign({style:fallback}, extra), value);
+        return el(RN.View, {style:{gap:10, marginTop:8}}, running.map(entry => {
+            const share = questShare(entry), left = questMinutesLeft(entry);
+            return el(RN.View, {key:"quest:" + entry.id},
+                el(RN.View, {style:{flexDirection:"row", alignItems:"center", gap:8}},
+                    el(RN.View, {style:{flex:1}}, line(entry.name, "text-sm/semibold", "text-default", {color:"#dbdee1", fontSize:14, fontWeight:"600"}, {numberOfLines:1})),
+                    left > 0 ? line(tr("{n} min", {n:left}), "text-xs/medium", "text-muted", {color:"#949ba4", fontSize:12}) : null),
+                el(VenusProgress, {key:"progress", value:share != null ? share : 0}));
+        }));
     }
     function questTypesOn() { return !!(settings.questsVideo || settings.questsPlay || settings.questsActivity); }
     function questStatusTitle() {
         if (quest.error) return tr("Something went wrong");
-        if (quest.running) return tr("Completing a Quest");
+        if (quest.running.length > 1) return tr("Completing Quests");
+        if (quest.running.length) return tr("Completing a Quest");
         if (!questTypesOn()) return tr("Nothing to complete");
         return quest.completed ? pl(quest.completed, "{n} Quest done", "{n} Quests done") : tr("Watching for Quests");
     }
@@ -6048,15 +6116,20 @@
         const Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow, on = enabled("quests");
         const toggle = (key, label, subLabel, icon) => switchRow(Switch, key, label, subLabel, icon);
         const groups = [
-            on ? statusCard("status", questStatusText(), {title:questStatusTitle(), IconComponent:venusIcon(quest.error ? 13123 : quest.running ? 11180 : 13929,
-                quest.error ? "ChatWarningIcon" : quest.running ? "TimerIcon" : "QuestsIcon"),
-                footer:questShare() != null ? el(VenusProgress, {key:"progress:" + quest.running.id, value:questShare()}) : null}) : offCard("status", venusIcon(10562, "QuestsIcon"), "quests"),
+            on ? statusCard("status", questStatusText(), {title:questStatusTitle(), IconComponent:venusIcon(quest.error ? 14885 : quest.running.length ? 12557 : 10562,
+                quest.error ? "ChatWarningIcon" : quest.running.length ? "TimerIcon" : "QuestsIcon"),
+                footer:questRunningList()}) : offCard("status", venusIcon(10562, "QuestsIcon"), "quests"),
             el(Group, {key:"types", title:tr("Quests to complete")},
                 toggle("questsVideo", "Video Quests", "Reported as watched at normal speed, without playing the video.", rowIcon(11046, "VideoIcon")),
                 toggle("questsPlay", "Play Quests", "Play time counts without installing or opening the game.", rowIcon(7438, "GameControllerIcon")),
                 toggle("questsActivity", "Activity Quests", "Activity time counts without starting the Activity.", rowIcon(10528, "MagicWandIcon"))),
+            el(RN.View, {key:"atOnce", style:{gap:10}},
+                groupTitle("atOnceTitle", "Quests at once"),
+                venusSegmented({key:"atOnceSeg", value:questAtOnce(settings.questsAtOnce), disabled:!on, onChange:value => setSetting("questsAtOnce", value),
+                    items:QUEST_AT_ONCE.map(n => ({value:n, label:pl(n, "{n} Quest", "{n} Quests")}))}),
+                footnote("atOnceHint", "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.")),
             el(Group, {key:"enroll", title:tr("New Quests")},
-                toggle("questsEnroll", "Accept new Quests", "Accepts new Quests for you, one at a time.", rowIcon(7930, "CircleCheckIcon"))),
+                toggle("questsEnroll", "Accept new Quests", "Accepts new Quests for you whenever there's room.", rowIcon(7930, "CircleCheckIcon"))),
             footnote("note", "You still claim rewards yourself. Stream Quests need a real stream, so they're skipped. Discord may pause Quests on accounts that complete them automatically.")];
         return settingsBody(ui, groups);
     }
@@ -12441,7 +12514,7 @@
             (settings.userNotifFriends || userNotif.ids.size > 0));
     }
     function backgroundNeeded() {
-        const questBusy = !!(enabled("quests") && (quest.running || quest.enrolling));
+        const questBusy = !!(enabled("quests") && (quest.running.length || quest.enrolling));
         const badgeBusy = !!(enabled("badges") && (badges.current && badgeNeedsGame() || badges.granting));
         const pushListening = !!(settings.userNotifPush && userNotifHasTargets()) || removedPushing();
         return questBusy || badgeBusy || pushListening;
@@ -12459,7 +12532,7 @@
         try { if (typeof fn === "function") fn(false); } catch (_) {}
     }
     function backgroundSync() {
-        const questBusy = !!(enabled("quests") && (quest.running || quest.enrolling));
+        const questBusy = !!(enabled("quests") && (quest.running.length || quest.enrolling));
         const badgeBusy = !!(enabled("badges") && (badges.current && badgeNeedsGame() || badges.granting));
         const pushListening = !!(settings.userNotifPush && userNotifHasTargets()) || removedPushing();
         const needed = questBusy || badgeBusy || pushListening;
@@ -12472,7 +12545,8 @@
             return;
         }
         const title = tr("Venus Patches");
-        const content = questBusy && quest.running ? tr("Now: {name}.", {name:quest.running.name}) :
+        const content = questBusy && quest.running.length > 1 ? tr("Completing Quests") :
+            questBusy && quest.running.length ? tr("Now: {name}.", {name:quest.running[0].name}) :
             questBusy ? tr("Quest Completer") :
             badgeBusy && badges.current ? tr("Playing {name}", {name:badges.current.game.name}) :
             badgeBusy ? tr("Completing badges") : tr("Activity notifications");

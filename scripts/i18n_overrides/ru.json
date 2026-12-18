@@ -36,7 +36,7 @@
     "one": "Осталось около {n} минуты."
   },
   "Accept new Quests": "Принимать новые задания",
-  "Accepts new Quests for you, one at a time.": "Принимает за вас новые задания по одному.",
+  "Accepts new Quests for you whenever there's room.": "Принимает за вас новые задания, когда освобождается место.",
   "Account": "Аккаунт",
   "Account switcher": "Переключатель аккаунтов",
   "Accounts": "Аккаунты",
@@ -240,6 +240,7 @@
     "many": "Выполнено {n} заданий с момента запуска Discord.",
     "one": "Выполнено {n} задание с момента запуска Discord."
   },
+  "Completing Quests": "Выполнение заданий",
   "Completing a Quest": "Выполнение задания",
   "Completing badges": "Получение значков",
   "Compress big files": "Сжимать большие файлы",
@@ -559,6 +560,7 @@
   "How fast hours add up": "Как быстро копятся часы",
   "How it works": "Как это работает",
   "How loud everyone sounds each time you join a voice channel.": "Громкость всех участников при каждом входе в голосовой канал.",
+  "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Сколько заданий принимать и выполнять одновременно. Задания с видео всё равно выполняются по одному, как на телефоне.",
   "How many hours?": "Сколько часов?",
   "How you ask": "Как запросить перевод",
   "HypeSquad": "HypeSquad",
@@ -932,6 +934,7 @@
   "Puts every hidden feature back in its group.": "Возвращает каждую скрытую функцию в её группу.",
   "Quest Completer": "Автовыполнение заданий",
   "Quests": "Задания",
+  "Quests at once": "Заданий одновременно",
   "Quests banner": "Баннер заданий",
   "Quests button": "Кнопка заданий",
   "Quests to complete": "Какие задания выполнять",
@@ -1604,7 +1607,13 @@
     "many": "{n} ЛС",
     "one": "{n} ЛС"
   },
+  "{n} Quest": "{n} задание",
   "{n} Quest done": "Выполнено {n} задание",
+  "{n} Quests": {
+    "few": "{n} задания",
+    "many": "{n} заданий",
+    "one": "{n} задание"
+  },
   "{n} Quests done": {
     "few": "Выполнено {n} задания",
     "many": "Выполнено {n} заданий",

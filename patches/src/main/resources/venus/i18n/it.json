@@ -47,7 +47,7 @@
       "other": "Circa {n} minuti rimanenti."
     },
     "Accept new Quests": "Accetta nuove missioni",
-    "Accepts new Quests for you, one at a time.": "Accetta per te le nuove missioni, una alla volta.",
+    "Accepts new Quests for you whenever there's room.": "Accetta per te le nuove missioni quando c'è posto.",
     "Account": "Account",
     "Account switcher": "Cambio account",
     "Accounts": "Account",
@@ -309,6 +309,7 @@
       "one": "{n} missione completata dall'apertura di Discord.",
       "other": "{n} missioni completate dall'apertura di Discord."
     },
+    "Completing Quests": "Completamento missioni in corso",
     "Completing a Quest": "Completamento missione in corso",
     "Completing badges": "Completamento dei badge",
     "Compress big files": "Comprimi i file grandi",
@@ -693,6 +694,7 @@
     "How fast hours add up": "Quanto velocemente si accumulano le ore",
     "How it works": "Come funziona",
     "How loud everyone sounds each time you join a voice channel.": "Quanto forte senti tutti ogni volta che entri in un canale vocale.",
+    "How many Quests are accepted and completed together. Video Quests still go one at a time, like on a phone.": "Quante missioni vengono accettate e completate insieme. Le missioni video vanno comunque una alla volta, come su un telefono.",
     "How many hours?": "Quante ore?",
     "How you ask": "Come chiedi",
     "Hungarian": "ungherese",
@@ -1181,6 +1183,7 @@
     "Puts every hidden feature back in its group.": "Rimette ogni funzione nascosta nel suo gruppo.",
     "Quest Completer": "Completamento missioni",
     "Quests": "Missioni",
+    "Quests at once": "Missioni insieme",
     "Quests banner": "Banner delle missioni",
     "Quests button": "Pulsante Missioni",
     "Quests to complete": "Missioni da completare",
@@ -1973,7 +1976,12 @@
       "one": "{n} messaggio diretto",
       "other": "{n} messaggi diretti"
     },
+    "{n} Quest": "{n} missione",
     "{n} Quest done": "{n} missione completata",
+    "{n} Quests": {
+      "one": "{n} missione",
+      "other": "{n} missioni"
+    },
     "{n} Quests done": {
       "one": "{n} missione completata",
       "other": "{n} missioni completate"
